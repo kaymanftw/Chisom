@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 19th!!!🩷🩷</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#141414;
+    color:white;
+    overflow-x:hidden;
+}
+
+header{
+    position:fixed;
+    top:0;
+    width:100%;
+    z-index:100;
+    padding:20px 50px;
+    background:linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
+}
+
+.logo{
+    color:#eb3bc5;
+    font-size:2rem;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+
+.hero{
+    height:100vh;
+    background:
+    linear-gradient(to top, #141414 5%, rgba(0,0,0,.2)),
+    url('images/hero.jpg');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    padding:0 60px;
+}
+
+.hero-content{
+    max-width:600px;
+}
+
+.hero h1{
+    font-size:4rem;
+    margin-bottom:15px;
+}
+
+.hero p{
+    font-size:1.1rem;
+    line-height:1.6;
+    margin-bottom:20px;
+}
+
+.btns{
+    display:flex;
+    gap:15px;
+}
+
+button{
+    border:none;
+    cursor:pointer;
+    padding:12px 25px;
+    border-radius:5px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.play-btn{
+    background:white;
+    color:black;
+}
+
+.play-btn:hover{
+    transform:scale(1.05);
+}
+
+.info-btn{
+    background:rgba(109,109,110,0.7);
+    color:white;
+}
+
+.section{
+    padding:20px 50px;
+}
+
+.section h2{
+    margin-bottom:15px;
+}
+
+.row{
+    display:flex;
+    gap:15px;
+    overflow-x:auto;
+    padding-bottom:10px;
+}
+
+.row::-webkit-scrollbar{
+    display:none;
+}
+
+.card{
+    min-width:250px;
+    height:140px;
+    position:relative;
+    overflow:hidden;
+    border-radius:8px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.card img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.card:hover{
+    transform:scale(1.08);
+}
+
+.card-title{
+    position:absolute;
+    bottom:10px;
+    left:10px;
+    font-weight:bold;
+    text-shadow:0 0 10px black;
+}
+
+/* ==========================================================================
+   UPDATED VIDEO PLAYER MODAL STYLES (NETFLIX LANDSCAPE LOOK)
+   ========================================================================== */
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0, 0, 0, 0.95); /* Darker backdrop for movie-theater feel */
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+}
+
+.modal-content{
+    width:90%;
+    max-width:850px; /* Locks player width to a clean desktop size */
+    max-height:85vh; /* Prevents video from clipping off top or bottom of screen */
+    background:#000; /* True black background box for the player */
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.7);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.modal video{
+    width:100%;
+    height:100%;
+    aspect-ratio: 16 / 9; /* Forces a standard streaming landscape format */
+    object-fit: contain;  /* Adds cinematic black bars if the video is vertical/square */
+    background:#000;
+}
+
+.close{
+    position:absolute;
+    top:20px;
+    right:30px;
+    font-size:40px;
+    color:#fff;
+    cursor:pointer;
+    transition: 0.2s;
+}
+
+.close:hover {
+    color: #E50914; /* Turns Netflix red on hover */
+}
+/* ========================================================================== */
+
+.message-section{
+    text-align:center;
+    padding:80px 20px;
+}
+
+.message-section h2{
+    color:#E50914;
+    margin-bottom:20px;
+}
+
+.message-box{
+    max-width:800px;
+    margin:auto;
+    line-height:1.8;
+    font-size:1.2rem;
+}
+
+.countdown{
+    margin-top:30px;
+    font-size:2rem;
+    font-weight:bold;
+}
+
+footer{
+    text-align:center;
+    padding:40px;
+    color:#999;
+}
+
+.heart{
+    position:fixed;
+    color:red;
+    animation:floatUp 5s linear infinite;
+    pointer-events:none;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-100px);
+        opacity:0;
+    }
+}
+
+@media(max-width:768px){
+    .hero h1{
+        font-size:2.5rem;
+    }
+
+    .hero{
+        padding:0 20px;
+    }
+
+    .section{
+        padding:20px;
+    }
+    
+    .modal-content {
+        width: 95%; /* Gives mobile screens a bit more edge-to-edge room */
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Happy Birthday Chisom 🩷🩷</div>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Happy Birthday My Love</h1>
+
+        <p>
+            You are the greatest series ever made.
+            Every episode with you has been my favorite.
+        </p>
+
+        <div class="btns">
+            <button class="play-btn" onclick="openVideo('videos/main.mp4')">
+                ▶ Play Trailer
+            </button>
+
+            <button class="info-btn" onclick="scrollToMessage()">
+                More Info
+            </button>
+        </div>
+    </div>
+</section>
+
+<div class="section">
+    <h2>Continue Watching ❤️</h2>
+
+    <div class="row">
+        <div class="card" onclick="openVideo('videos/date.mp4')">
+            <img src="images/date.jpg" alt="Our Dates">
+            <div class="card-title">Our Dates</div>
+        </div>
+
+        <div class="card" onclick="openVideo('videos/trip.mp4')">
+            <img src="images/trip.jpg" alt="Our Adventures">
+            <div class="card-title">My top videos </div>
+        </div>
+
+        <div class="card" onclick="openVideo('videos/funny.mp4')">
+            <img src="images/funny.jpg" alt="Funny Moments">
+            <div class="card-title">Message of the day </div>
+        </div>
+    </div>
+</div>
+
+<div class="section">
+    <h2>Top Picks For You 🥰</h2>
+
+    <div class="row">
+        <div class="card">
+            <img src="images/pic1.jpg" alt="Beautiful Smile">
+            <div class="card-title">Beautiful Smile</div>
+        </div>
+
+        <div class="card">
+            <img src="images/pic2.jpg" alt="My Favorite Photo">
+            <div class="card-title">My Favorite Photo</div>
+        </div>
+
+        <div class="card">
+            <img src="images/pic3.jpg" alt="Forever Memory">
+            <div class="card-title">Forever Memory</div>
+        </div>
+    </div>
+</div>
+
+<div class="section">
+    <h2>The Killer face card 💕</h2>
+
+    <div class="row">
+        <div class="card">
+            <img src="images/pic4.jpg" alt="Episode 1">
+            <div class="card-title">Episode 1</div>
+        </div>
+
+        <div class="card">
+            <img src="images/pic5.jpg" alt="Episode 2">
+            <div class="card-title">Episode 2</div>
+        </div>
+
+        <div class="card">
+            <img src="images/pic6.jpg" alt="Episode 3">
+            <div class="card-title">Episode 3</div>
+        </div>
+    </div>
+</div>
+
+<section class="message-section" id="message">
+    <h2>Season Finale ❤️</h2>
+
+    <div class="message-box">
+        Happy Birthday, my love.<br><br>
+        Thank you for every smile, every laugh, every moment we've shared together.<br><br>
+        You make ordinary days feel special and special days unforgettable.<br><br>
+        I hope this birthday brings you as much happiness as you've brought into my life.<br><br>
+        Here's to more memories, more adventures, and many more seasons together.<br><br>
+        ❤️❤️❤️
+    </div>
+
+    <div class="countdown" id="countdown"></div>
+</section>
+
+<footer>
+    Created with ❤️ just for you
+</footer>
+
+<div class="modal" id="videoModal">
+    <span class="close" onclick="closeVideo()">&times;</span>
+    <div class="modal-content">
+        <video controls id="videoPlayer">
+            <source src="" type="video/mp4">
+        </video>
+    </div>
+</div>
+
+<script>
+function openVideo(videoSrc){
+    const modal = document.getElementById("videoModal");
+    const player = document.getElementById("videoPlayer");
+    player.src = videoSrc;
+    modal.style.display = "flex";
+    player.play();
+}
+
+function closeVideo(){
+    const modal = document.getElementById("videoModal");
+    const player = document.getElementById("videoPlayer");
+    player.pause();
+    modal.style.display = "none";
+}
+
+function scrollToMessage(){
+    document.getElementById("message").scrollIntoView({
+        behavior:"smooth"
+    });
+}
+
+const nextDate = new Date();
+nextDate.setDate(nextDate.getDate() + 30);
+
+function updateCountdown(){
+    const now = new Date();
+    const diff = nextDate - now;
+    
+    if (diff <= 0) {
+        document.getElementById("countdown").innerHTML = "Adventure Time! ✈️❤️";
+        return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    document.getElementById("countdown").innerHTML = 137 + " Days Until Our Next Milestone ❤️";
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
